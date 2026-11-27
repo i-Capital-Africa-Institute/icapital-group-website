@@ -22,6 +22,10 @@ export const ContactEmail = ({
   subject,
   message,
 }: ContactEmailProps) => {
+  // Use jsDelivr Cloudflare CDN so Gmail/Outlook can reliably load the image
+  const logoUrl =
+    "https://cdn.jsdelivr.net/gh/i-Capital-Africa-Institute/icapital-group-website@master/public/images/i-logo.png";
+
   return (
     <Html>
       <Head />
@@ -31,45 +35,104 @@ export const ContactEmail = ({
           style={{
             background: "#fff",
             borderRadius: 8,
-            maxWidth: 480,
+            maxWidth: 520,
             margin: "0 auto",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-            padding: 32,
+            boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
+            overflow: "hidden",
+            border: "1px solid #e5e7eb",
           }}
         >
-          <Img
-            src="/images/i-logo.png"
-            alt="iCapital Institute Logo"
-            width={120}
-            style={{ margin: "0 auto 24px auto", display: "block" }}
-          />
-          <Text
+          {/* Dark Navy Brand Banner so the white logo is crisp and clear */}
+          <Section
             style={{
-              fontSize: 20,
-              fontWeight: 700,
-              color: "#1F3758",
-              marginBottom: 16,
+              background: "#061C3D",
+              padding: "28px 24px",
+              textAlign: "center",
+              borderBottom: "3px solid #F97316",
             }}
           >
-            New Contact Form Submission
-          </Text>
-          <Text style={{ fontSize: 16, color: "#333", marginBottom: 8 }}>
-            <strong>Name:</strong> {name}
-          </Text>
-          <Text style={{ fontSize: 16, color: "#333", marginBottom: 8 }}>
-            <strong>Email:</strong> {email}
-          </Text>
-          <Text style={{ fontSize: 16, color: "#333", marginBottom: 8 }}>
-            <strong>Subject:</strong> {subject}
-          </Text>
-          <Text style={{ fontSize: 16, color: "#333", marginBottom: 16 }}>
-            <strong>Message:</strong>
-            <br />
-            {message}
-          </Text>
-          <Text style={{ fontSize: 14, color: "#888", marginTop: 32 }}>
-            &copy; {new Date().getFullYear()} The iCapital Africa Institute
-          </Text>
+            <Img
+              src={logoUrl}
+              alt="iCapital Institute Logo"
+              width={220}
+              style={{
+                margin: "0 auto",
+                display: "block",
+                maxWidth: "100%",
+                height: "auto",
+              }}
+            />
+          </Section>
+
+          <Section style={{ padding: "32px" }}>
+            <Text
+              style={{
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#061C3D",
+                marginBottom: 20,
+                borderBottom: "1px solid #f0f0f0",
+                paddingBottom: 12,
+              }}
+            >
+              New Contact Form Submission
+            </Text>
+            <Text style={{ fontSize: 15, color: "#333", marginBottom: 10 }}>
+              <strong>Name:</strong> {name}
+            </Text>
+            <Text style={{ fontSize: 15, color: "#333", marginBottom: 10 }}>
+              <strong>Email:</strong>{" "}
+              <a href={`mailto:${email}`} style={{ color: "#F97316", textDecoration: "none" }}>
+                {email}
+              </a>
+            </Text>
+            <Text style={{ fontSize: 15, color: "#333", marginBottom: 14 }}>
+              <strong>Subject:</strong> {subject}
+            </Text>
+            <Section
+              style={{
+                background: "#f9fafb",
+                borderLeft: "3px solid #061C3D",
+                padding: "16px",
+                borderRadius: "4px",
+                margin: "16px 0 24px 0",
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 13,
+                  fontWeight: 600,
+                  color: "#6b7280",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.5px",
+                  margin: "0 0 8px 0",
+                }}
+              >
+                Message
+              </Text>
+              <Text
+                style={{
+                  fontSize: 15,
+                  color: "#1f2937",
+                  lineHeight: "1.6",
+                  margin: 0,
+                  whiteSpace: "pre-wrap",
+                }}
+              >
+                {message}
+              </Text>
+            </Section>
+            <Text
+              style={{
+                fontSize: 12,
+                color: "#9ca3af",
+                marginTop: 24,
+                textAlign: "center",
+              }}
+            >
+              &copy; {new Date().getFullYear()} The iCapital Africa Institute. All rights reserved.
+            </Text>
+          </Section>
         </Container>
       </Section>
     </Html>
