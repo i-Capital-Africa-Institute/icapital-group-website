@@ -33,7 +33,11 @@ const Hero = ({ heroData }: HeroProps) => {
 
   const titleVariants = {
     hidden: { opacity: 1, y: 12 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.45, ease: "easeOut" },
+    },
   };
 
   const wordVariants = {
@@ -47,12 +51,20 @@ const Hero = ({ heroData }: HeroProps) => {
 
   const descriptionVariants = {
     hidden: { opacity: 1, y: 8 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.45, delay: 0.1, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.45, delay: 0.1, ease: "easeOut" },
+    },
   };
 
   const buttonVariants = {
     hidden: { opacity: 1, y: 8 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.45, delay: 0.15, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.45, delay: 0.15, ease: "easeOut" },
+    },
   };
 
   // Helper to extract plain text from Strapi rich text blocks
@@ -110,15 +122,9 @@ const Hero = ({ heroData }: HeroProps) => {
               />
 
               {/* Sophisticated Overlay */}
-              <div
-                className="absolute inset-0 z-10 bg-gradient-to-r from-[#061C3D]/80 via-[#061C3D]/40 to-transparent"
-              />
-              <div
-                className="absolute inset-0 z-10 bg-gradient-to-t from-[#061C3D]/60 via-transparent to-[#061C3D]/20"
-              />
-              <div
-                className="absolute inset-0 z-10 bg-black/10"
-              />
+              <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#061C3D]/80 via-[#061C3D]/40 to-transparent" />
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#061C3D]/60 via-transparent to-[#061C3D]/20" />
+              <div className="absolute inset-0 z-10 bg-black/10" />
 
               {/* Hero Content */}
               <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-8 text-white md:px-16 lg:px-32">
@@ -142,7 +148,7 @@ const Hero = ({ heroData }: HeroProps) => {
                     variants={titleVariants}
                     initial="hidden"
                     animate="visible"
-                    className="text-5xl font-extrabold leading-[1.1] tracking-tighter sm:text-7xl lg:text-8xl lg:leading-[1.05]"
+                    className="text-3xl font-extrabold leading-[1.1] tracking-tighter sm:text-4xl lg:text-5xl lg:leading-[1.05]"
                   >
                     {slide.title.split(" ").map((word: string, i: number) => (
                       <motion.span
@@ -151,7 +157,8 @@ const Hero = ({ heroData }: HeroProps) => {
                         variants={wordVariants}
                         className={twMerge(
                           "mr-3 inline-block",
-                          word.toLowerCase().includes("icapital") && "text-orange-500"
+                          word.toLowerCase().includes("icapital") &&
+                            "text-orange-500",
                         )}
                       >
                         {word}
@@ -164,7 +171,7 @@ const Hero = ({ heroData }: HeroProps) => {
                     variants={descriptionVariants}
                     initial="hidden"
                     animate="visible"
-                    className="max-w-2xl text-xl leading-relaxed text-blue-50/80 lg:text-2xl font-medium"
+                    className="max-w-2xl text-xl font-medium leading-relaxed text-blue-50/80 lg:text-2xl"
                   >
                     {getDescriptionText(slide.description)}
                   </motion.p>
@@ -184,14 +191,19 @@ const Hero = ({ heroData }: HeroProps) => {
                         className="group flex items-center gap-3 rounded-full bg-orange-500 px-10 py-5 text-lg font-black text-white shadow-[0_20px_40px_-10px_rgba(249,115,22,0.5)] transition-all hover:bg-orange-600"
                       >
                         {slide.buttonText}
-                        <span className="transition-transform group-hover:translate-x-1">→</span>
+                        <span className="transition-transform group-hover:translate-x-1">
+                          →
+                        </span>
                       </MotionA>
                     )}
                     <Link href="/news">
                       <MotionButton
-                        whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.2)" }}
+                        whileHover={{
+                          scale: 1.05,
+                          backgroundColor: "rgba(255,255,255,0.2)",
+                        }}
                         whileTap={{ scale: 0.98 }}
-                        className="rounded-full border border-white/30 bg-white/10 backdrop-blur-md px-10 py-4 text-lg font-bold text-white transition-all hover:bg-white hover:text-[#061C3D]"
+                        className="rounded-full border border-white/30 bg-white/10 px-10 py-4 text-lg font-bold text-white backdrop-blur-md transition-all hover:bg-white hover:text-[#061C3D]"
                       >
                         Latest News
                       </MotionButton>
@@ -205,7 +217,7 @@ const Hero = ({ heroData }: HeroProps) => {
       </Swiper>
 
       {/* Fixed Navigation Indicators */}
-      <div className="absolute bottom-12 left-8 md:left-16 lg:left-32 z-50 flex items-center gap-4">
+      <div className="absolute bottom-12 left-8 z-50 flex items-center gap-4 md:left-16 lg:left-32">
         {slides.map((_: any, index: number) => (
           <Dot key={index} active={index === active} onClick={() => {}} />
         ))}
@@ -225,7 +237,7 @@ const Dot = ({ active, onClick }: { active: boolean; onClick: () => void }) => {
         width: active ? 48 : 12,
         backgroundColor: active ? "#F97316" : "rgba(255, 255, 255, 0.3)",
       }}
-      className="h-2 rounded-full transition-all duration-300 pointer-events-auto"
+      className="pointer-events-auto h-2 rounded-full transition-all duration-300"
       aria-label="Go to slide"
     />
   );

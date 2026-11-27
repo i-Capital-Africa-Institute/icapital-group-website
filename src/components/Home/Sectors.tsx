@@ -105,7 +105,7 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
   return (
     <section
       key={pathname}
-      className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-blue-50/30 to-slate-50 px-4 py-16 sm:px-6 md:px-8 lg:px-12 md:py-20 lg:py-28"
+      className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-blue-50/30 to-slate-50 px-4 py-16 sm:px-6 md:px-8 md:py-20 lg:px-12 lg:py-28"
     >
       {/* Decorative Background Blobs — static, no pulse (avoids scroll paint thrashing) */}
       <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-blue-400/10 blur-3xl md:h-96 md:w-96" />
@@ -126,7 +126,7 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex justify-center mb-6 sm:mb-8"
+            className="mb-6 flex justify-center sm:mb-8"
           >
             <Tag
               title={sectorsSection.tagTitle}
@@ -136,17 +136,17 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
           </motion.div>
 
           {/* Main Heading */}
-          <motion.h1
+          <motion.h2
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 mb-4 sm:mb-6 leading-tight"
+            className="mb-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl"
           >
             <span className="bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent">
               {sectorsSection.heading}
             </span>
-          </motion.h1>
+          </motion.h2>
 
           {/* Description */}
           <motion.p
@@ -154,7 +154,7 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed font-medium max-w-3xl mx-auto px-4"
+            className="mx-auto max-w-3xl px-4 text-base font-medium leading-relaxed text-slate-600 sm:text-lg md:text-xl"
           >
             {sectorsSection.description}
           </motion.p>
@@ -164,15 +164,24 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
         <motion.div
           variants={containerVariants}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
+          animate="visible"
           className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
         >
           {(sectorsSection.cards || []).map((card: Card, index: number) => {
             const cardColor = card.originalWebsiteBgColor || "#0f172a";
+            const staticIds = [
+              "the-i-capital-institute",
+              "icapital-investment-partners",
+              "master-builder-leadership-development-program",
+              "software-development-solutions",
+              "east-africa-finance-summit",
+              "international-programs",
+            ];
+            const cardId = staticIds[index] || `sector-${index}`;
             return (
               <motion.div
                 key={`sector-card-${index}`}
+                id={cardId}
                 variants={cardVariants}
                 whileHover={{ y: -8 }}
                 onClick={() => {
@@ -182,12 +191,12 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
                     window.location.href = card.link;
                   }
                 }}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl"
+                className="group flex cursor-pointer scroll-mt-24 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl"
               >
                 {/* Image Section - No cropping */}
-                <div className="relative flex aspect-[16/9] w-full items-center justify-center bg-white overflow-hidden border-b border-slate-100">
+                <div className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-white">
                   <div
-                    className="absolute inset-x-0 top-0 h-1 opacity-80 z-10"
+                    className="absolute inset-x-0 top-0 z-10 h-1 opacity-80"
                     style={{ backgroundColor: cardColor }}
                   />
                   {card.image?.url ? (
@@ -199,7 +208,7 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-slate-300 text-sm">
+                    <div className="flex h-full w-full items-center justify-center text-sm text-slate-300">
                       No Image Provided
                     </div>
                   )}
@@ -208,7 +217,7 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
                 {/* Content Section */}
                 <div className="relative flex flex-1 flex-col p-6 sm:p-8">
                   {/* Floating Logo */}
-                  <div className="absolute -top-10 right-6 flex h-16 w-16 items-center justify-center rounded-lg bg-white p-2 shadow-md border border-slate-100">
+                  <div className="absolute -top-10 right-6 flex h-16 w-16 items-center justify-center rounded-lg border border-slate-100 bg-white p-2 shadow-md">
                     {card.logo?.url ? (
                       <div className="relative h-full w-full">
                         <Image
@@ -226,11 +235,11 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
                     )}
                   </div>
 
-                  <h3 className="mb-3 text-xl font-bold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors pr-14">
+                  <h3 className="mb-3 pr-14 text-xl font-bold tracking-tight text-slate-900 transition-colors group-hover:text-blue-600">
                     {card.title}
                   </h3>
 
-                  <p className="mb-6 flex-1 text-sm font-medium leading-relaxed text-slate-600 line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
+                  <p className="mb-6 line-clamp-3 flex-1 text-sm font-medium leading-relaxed text-slate-600 transition-all duration-300 group-hover:line-clamp-none">
                     {card.description}
                   </p>
 
@@ -262,7 +271,7 @@ const Sectors = ({ sectorsData }: SectorsProps) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-16 sm:mt-20 md:mt-24 text-center"
+          className="mt-16 text-center sm:mt-20 md:mt-24"
         >
           {/* <p className="text-sm sm:text-base text-slate-600 font-medium">
             Explore more sectors and discover opportunities that fit your business needs

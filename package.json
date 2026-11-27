@@ -6,9 +6,9 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 4000",
     "build": "next build",
-    "start": "next start -p 17000",
+    "start": "next start -p 4000",
     "lint": "next lint -- --dir . ",
     "codegen": "graphql-codegen --config codegen.ts"
   },

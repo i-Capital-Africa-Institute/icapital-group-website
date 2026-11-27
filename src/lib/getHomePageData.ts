@@ -14,6 +14,7 @@ export interface HomePageData {
   sectors: any;
   portfolio: any;
   testimonials: any;
+  foundation: any;
 }
 
 // Main function to fetch all home page data using a single optimized query
@@ -36,6 +37,7 @@ export async function getHomePageData(): Promise<HomePageData> {
         sectors: { home: null },
         portfolio: { home: null },
         testimonials: { home: null },
+        foundation: { home: null },
       };
     }
 
@@ -53,6 +55,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       sectors: { home: homeData },
       portfolio: { home: homeData },
       testimonials: { home: homeData },
+      foundation: { home: homeData },
     };
   } catch (error) {
     console.error("Error fetching home page data:", error);
@@ -69,6 +72,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       sectors: { home: null },
       portfolio: { home: null },
       testimonials: { home: null },
+      foundation: { home: null },
     };
   }
 }
