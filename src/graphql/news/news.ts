@@ -39,6 +39,26 @@ export const GET_ARTICLES = gql`
   }
 `;
 
+export const GET_HERO_ARTICLES = gql`
+  query GetHeroArticles {
+    articles(sort: "publicationDate:desc", pagination: { limit: 4 }) {
+      title
+      slug
+      summary
+      featuredImage {
+        url
+        width
+        height
+      }
+      publicationDate
+      category {
+        name
+        slug
+      }
+    }
+  }
+`;
+
 // 2. Get a single article by slug
 export const GET_ARTICLE_BY_SLUG = gql`
   query GetArticleBySlug($slug: String!) {
@@ -118,4 +138,3 @@ export const GET_TAGS = gql`
     }
   }
 `;
- 

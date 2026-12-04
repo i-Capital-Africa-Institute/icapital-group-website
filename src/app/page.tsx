@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: "The i-Capital Africa Institute",
 };
 
-const sectionIds = ["sectors", "contact"];
+const sectionIds = ["news", "sectors", "contact"];
 
 const HomePage = async () => {
   const data = await getHomePageData();
@@ -35,7 +35,9 @@ const HomePage = async () => {
   return (
     <ScrollSpyWrapper sectionIds={sectionIds}>
       <div>
-        <Hero heroData={data.hero} />
+        <div id="news">
+          <Hero heroData={data.hero} newsData={data.news} />
+        </div>
         <Slider sliderData={data.slider} />
         <div id="sectors" className="scroll-mt-20">
           <Sectors sectorsData={data.sectors} />

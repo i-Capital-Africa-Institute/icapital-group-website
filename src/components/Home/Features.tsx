@@ -39,7 +39,7 @@ const Features = ({ featuresData }: FeaturesProps) => {
   // Handle case where featuresData is not available
   if (!featuresData?.home?.features) {
     return (
-      <section className="bg-gray-50 py-16">
+      <section id="features" className="scroll-mt-24 bg-gray-50 py-16">
         <div className="text-center text-red-500">
           Features data not available
         </div>
@@ -81,7 +81,7 @@ const Features = ({ featuresData }: FeaturesProps) => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-white py-16 md:py-24">
+    <section id="features" className="relative scroll-mt-24 overflow-hidden bg-white py-16 md:py-24">
       {/* Background patterns */}
       <div 
         className="absolute inset-0 z-0 opacity-[0.03]" 

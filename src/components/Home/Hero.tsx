@@ -1,74 +1,59 @@
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { Autoplay, EffectFade } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import "swiper/css/effect-fade";
 import Image from "next/image";
 import Header from "./Header";
-import { twMerge } from "tailwind-merge";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { motion, HTMLMotionProps } from "framer-motion";
+import { motion } from "framer-motion";
+import {
+  FaArrowRight,
+  FaCalendarAlt,
+  FaChevronLeft,
+  FaChevronRight,
+  FaTag,
+} from "react-icons/fa";
 import { getStrapiImageUrl } from "@/utils/getStrapiImageUrl";
 
-const MotionDiv = motion.div as React.ComponentType<
-  React.ComponentPropsWithoutRef<"div"> & HTMLMotionProps<"div">
->;
-const MotionA = motion.a as React.ComponentType<
-  React.ComponentPropsWithoutRef<"a"> & HTMLMotionProps<"a">
->;
-const MotionButton = motion.button as React.ComponentType<
-  React.ComponentPropsWithoutRef<"button"> & HTMLMotionProps<"button">
->;
-
-// Define the props interface for Hero component
-interface HeroProps {
-  heroData: any;
+interface HeroArticle {
+  title: string;
+  slug: string;
+  summary?: string;
+  featuredImage?: { url: string };
+  publicationDate?: string;
+  category?: { name: string };
 }
 
-const Hero = ({ heroData }: HeroProps) => {
+interface HeroProps {
+  heroData: any;
+  newsData?: HeroArticle[];
+}
+
+const formatDate = (dateString?: string) => {
+  if (!dateString) return "";
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return dateString;
+
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+};
+
+const Hero = ({ heroData, newsData = [] }: HeroProps) => {
   const [active, setActive] = useState(0);
+  const swiperRef = useRef<SwiperType | null>(null);
+  const hasNews = newsData.length > 0;
+  const slides = hasNews ? newsData : heroData?.home?.hero_slides || [];
 
-  const titleVariants = {
-    hidden: { opacity: 1, y: 12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.45, ease: "easeOut" },
-    },
-  };
-
-  const wordVariants = {
-    hidden: { opacity: 1, y: 8 },
-    visible: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: { delay: i * 0.05, duration: 0.35, ease: "easeOut" },
-    }),
-  };
-
-  const descriptionVariants = {
-    hidden: { opacity: 1, y: 8 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.45, delay: 0.1, ease: "easeOut" },
-    },
-  };
-
-  const buttonVariants = {
-    hidden: { opacity: 1, y: 8 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.45, delay: 0.15, ease: "easeOut" },
-    },
-  };
-
-  // Helper to extract plain text from Strapi rich text blocks
   const getDescriptionText = (description: any) => {
+    if (typeof description === "string") return description;
     if (Array.isArray(description)) {
       return description
         .map((block: any) =>
@@ -79,166 +64,208 @@ const Hero = ({ heroData }: HeroProps) => {
     return "";
   };
 
-  // Handle case where heroData is not available
-  if (!heroData?.home?.hero_slides) {
+  if (slides.length === 0) {
     return (
-      <div className="relative h-screen w-full overflow-hidden rounded-br-[70px] md:rounded-br-[100px]">
+      <div className="relative h-screen w-full overflow-hidden bg-[#061C3D]">
         <Header />
         <div className="flex h-full items-center justify-center">
-          <p className="text-red-500">Hero content not available</p>
+          <p className="text-white/70">Content not available</p>
         </div>
       </div>
     );
   }
 
-  const slides = heroData.home.hero_slides;
-
   return (
-    <div className="relative h-screen w-full overflow-hidden rounded-br-[70px] bg-[#061C3D] md:rounded-br-[100px]">
+    <div className="relative h-screen w-full overflow-hidden bg-[#061C3D]">
       {/* Fixed Header */}
       <Header />
 
       <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
-        navigation
-        autoplay={{ delay: 10000 }}
-        loop={slides.length > 1}
+        modules={[Autoplay, EffectFade]}
+        effect="fade"
+        fadeEffect={{ crossFade: true }}
+        onBeforeInit={(swiper) => {
+          swiperRef.current = swiper;
+        }}
         onSlideChange={(swiper) => setActive(swiper.realIndex)}
+        autoplay={{
+          delay: 6000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
+        loop={slides.length > 1}
         className="h-full w-full"
       >
-        {slides.map((slide: any, index: number) => (
-          <SwiperSlide key={index}>
-            <div className="relative h-full w-full overflow-hidden">
-              {/* Background Image — LCP optimization */}
-              <Image
-                src={getStrapiImageUrl(slide.backgroundImage.url)}
-                alt={slide.title}
-                fill
-                priority={index === 0}
-                quality={index === 0 ? 85 : 75}
-                sizes="100vw"
-                style={{ objectFit: "cover" }}
-                className="absolute inset-0 z-0 scale-110"
-              />
+        {slides.map((slide: any, index: number) => {
+          const title = slide.title || "News & Updates";
+          const summary = hasNews
+            ? slide.summary
+            : getDescriptionText(slide.description);
+          const imageUrl = hasNews
+            ? slide.featuredImage?.url
+            : slide.backgroundImage?.url;
+          const slug = slide.slug;
 
-              {/* Sophisticated Overlay */}
-              <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#061C3D]/80 via-[#061C3D]/40 to-transparent" />
-              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#061C3D]/60 via-transparent to-[#061C3D]/20" />
-              <div className="absolute inset-0 z-10 bg-black/10" />
+          return (
+            <SwiperSlide key={slug || index} className="relative h-full w-full">
+              <div className="relative h-full w-full overflow-hidden">
+                {imageUrl && (
+                  <Image
+                    src={getStrapiImageUrl(imageUrl)}
+                    alt={title}
+                    fill
+                    priority={index === 0}
+                    quality={90}
+                    sizes="100vw"
+                    className="absolute inset-0 z-0 scale-105 object-cover transition-transform duration-1000 ease-out"
+                  />
+                )}
 
-              {/* Hero Content */}
-              <div className="absolute inset-0 z-20 flex flex-col items-start justify-center px-8 text-white md:px-16 lg:px-32">
-                {/* Content Wrapper */}
-                <div className="w-full max-w-4xl space-y-6 md:space-y-8">
-                  {/* Event Badge */}
-                  {/* {slide.bagde && (
-                    <MotionSpan
-                      variants={badgeVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 0.3 }}
-                      className="inline-block rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-6 py-2 text-sm font-bold tracking-widest uppercase text-orange-400"
-                    >
-                      {slide.bagde}
-                    </MotionSpan>
-                  )} */}
+                <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#061C3D]/95 via-[#061C3D]/75 to-[#061C3D]/40" />
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#061C3D]/90 via-transparent to-[#061C3D]/40" />
+                <div className="absolute inset-0 z-10 bg-black/20" />
 
-                  {/* Title — always opacity 1 so Lighthouse can measure FCP/LCP */}
-                  <motion.h1
-                    variants={titleVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="text-3xl font-extrabold leading-[1.1] tracking-tighter sm:text-4xl lg:text-5xl lg:leading-[1.05]"
-                  >
-                    {slide.title.split(" ").map((word: string, i: number) => (
-                      <motion.span
-                        key={i}
-                        custom={i}
-                        variants={wordVariants}
-                        className={twMerge(
-                          "mr-3 inline-block",
-                          word.toLowerCase().includes("icapital") &&
-                            "text-orange-500",
-                        )}
+                <div className="absolute inset-0 z-20 flex flex-col justify-center px-8 pt-20 text-white sm:pt-24">
+                  <div className="w-full max-w-2xl space-y-6 md:space-y-8">
+                    {hasNews && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="flex flex-wrap items-center gap-3"
                       >
-                        {word}
-                      </motion.span>
-                    ))}
-                  </motion.h1>
-
-                  {/* Description */}
-                  <motion.p
-                    variants={descriptionVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="max-w-2xl text-xl font-medium leading-relaxed text-blue-50/80 lg:text-2xl"
-                  >
-                    {getDescriptionText(slide.description)}
-                  </motion.p>
-
-                  {/* Buttons */}
-                  <MotionDiv
-                    variants={buttonVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="flex flex-col items-start gap-4 pt-4 md:flex-row md:items-center"
-                  >
-                    {slide.buttonText && (
-                      <MotionA
-                        whileHover={{ scale: 1.05, y: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                        href={slide.buttonLink}
-                        className="group flex items-center gap-3 rounded-full bg-orange-500 px-10 py-5 text-lg font-black text-white shadow-[0_20px_40px_-10px_rgba(249,115,22,0.5)] transition-all hover:bg-orange-600"
-                      >
-                        {slide.buttonText}
-                        <span className="transition-transform group-hover:translate-x-1">
-                          →
+                        <span className="inline-flex items-center gap-2 rounded-full border border-orange-400/40 bg-orange-500/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
+                          <FaTag className="text-[10px]" />
+                          {slide.category?.name || "News & Updates"}
                         </span>
-                      </MotionA>
+                        {slide.publicationDate && (
+                          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md">
+                            <FaCalendarAlt className="text-[10px] text-orange-400" />
+                            {formatDate(slide.publicationDate)}
+                          </span>
+                        )}
+                      </motion.div>
                     )}
-                    <Link href="/news">
-                      <MotionButton
-                        whileHover={{
-                          scale: 1.05,
-                          backgroundColor: "rgba(255,255,255,0.2)",
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                        className="rounded-full border border-white/30 bg-white/10 px-10 py-4 text-lg font-bold text-white backdrop-blur-md transition-all hover:bg-white hover:text-[#061C3D]"
+
+                    <motion.h1
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: 0.1 }}
+                      className="max-w-2xl [text-wrap:balance] text-3xl font-extrabold leading-[1.1] tracking-tight text-white drop-shadow-md sm:text-4xl lg:text-4xl"
+                    >
+                      {title}
+                    </motion.h1>
+
+                    {summary && (
+                      <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                        className="line-clamp-3 max-w-xl text-base font-medium leading-relaxed text-blue-50/90 drop-shadow-sm sm:text-lg lg:text-lg"
                       >
-                        Latest News
-                      </MotionButton>
-                    </Link>
-                  </MotionDiv>
+                        {summary}
+                      </motion.p>
+                    )}
+
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: 0.3 }}
+                      className="flex flex-wrap items-center gap-4 pt-2"
+                    >
+                      {hasNews ? (
+                        <>
+                          <Link
+                            href={`/news/${slug}`}
+                            className="group flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-black text-white shadow-[0_20px_40px_-10px_rgba(249,115,22,0.5)] transition-all hover:scale-105 hover:bg-orange-600 active:scale-95 sm:text-base"
+                          >
+                            Read Full Story
+                            <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                          </Link>
+                          <Link
+                            href="/news"
+                            className="rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-white hover:text-[#061C3D] active:scale-95 sm:text-base"
+                          >
+                            View All News
+                          </Link>
+                        </>
+                      ) : (
+                        <>
+                          {slide.buttonText && (
+                            <a
+                              href={slide.buttonLink || "/about"}
+                              className="group flex items-center gap-3 rounded-full bg-orange-500 px-10 py-5 text-lg font-black text-white shadow-[0_20px_40px_-10px_rgba(249,115,22,0.5)] transition-all hover:scale-105 hover:bg-orange-600"
+                            >
+                              {slide.buttonText}
+                              <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                            </a>
+                          )}
+                          <Link
+                            href="/news"
+                            className="rounded-full border border-white/30 bg-white/10 px-10 py-4 text-lg font-bold text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-white hover:text-[#061C3D]"
+                          >
+                            Latest News
+                          </Link>
+                        </>
+                      )}
+                    </motion.div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </SwiperSlide>
-        ))}
+            </SwiperSlide>
+          );
+        })}
       </Swiper>
 
-      {/* Fixed Navigation Indicators */}
-      <div className="absolute bottom-12 left-8 z-50 flex items-center gap-4 md:left-16 lg:left-32">
-        {slides.map((_: any, index: number) => (
-          <Dot key={index} active={index === active} onClick={() => {}} />
-        ))}
-      </div>
+      {slides.length > 1 && (
+        <>
+          <div className="absolute bottom-8 left-8 z-30 flex items-center gap-2 sm:left-16 lg:left-32">
+            {slides.map((_: any, index: number) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => swiperRef.current?.slideToLoop(index)}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  index === active
+                    ? "w-10 bg-orange-500"
+                    : "w-3 bg-white/40 hover:bg-white/70"
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+
+          <div className="absolute bottom-8 right-8 z-30 flex items-center gap-4 sm:right-16 lg:right-32">
+            <div className="hidden items-center gap-2 rounded-full border border-white/15 bg-black/40 px-4 py-2 text-sm font-bold text-white/80 backdrop-blur-md sm:flex">
+              <span className="font-extrabold text-orange-400">
+                {String(active + 1).padStart(2, "0")}
+              </span>
+              <span>/</span>
+              <span>{String(slides.length).padStart(2, "0")}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => swiperRef.current?.slidePrev()}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white shadow-xl backdrop-blur-md transition-all hover:border-orange-500 hover:bg-orange-500 active:scale-95"
+                aria-label="Previous slide"
+              >
+                <FaChevronLeft className="text-sm" />
+              </button>
+              <button
+                type="button"
+                onClick={() => swiperRef.current?.slideNext()}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white shadow-xl backdrop-blur-md transition-all hover:border-orange-500 hover:bg-orange-500 active:scale-95"
+                aria-label="Next slide"
+              >
+                <FaChevronRight className="text-sm" />
+              </button>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
 
 export default Hero;
-
-// Dot Component
-const Dot = ({ active, onClick }: { active: boolean; onClick: () => void }) => {
-  return (
-    <motion.button
-      onClick={onClick}
-      animate={{
-        width: active ? 48 : 12,
-        backgroundColor: active ? "#F97316" : "rgba(255, 255, 255, 0.3)",
-      }}
-      className="pointer-events-auto h-2 rounded-full transition-all duration-300"
-      aria-label="Go to slide"
-    />
-  );
-};
