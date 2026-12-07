@@ -11,10 +11,76 @@ type HeaderProps = {
   iconColor?: string;
 };
 
+const aboutDropdownLinks = [
+  { name: "Mission", href: "/about#mission" },
+  { name: "Vision", href: "/about#vision" },
+  { name: "Core Values", href: "/about#core-values" },
+];
+
+const sectorsDropdownLinks = [
+  { name: "The i-Capital Institute", href: "/#the-i-capital-institute" },
+  {
+    name: "iCapital Investment Partners",
+    href: "/#icapital-investment-partners",
+  },
+  {
+    name: "Software Development Solutions",
+    href: "/#software-development-solutions",
+  },
+];
+
+const dropdownVariants = {
+  hidden: { opacity: 0, y: -8, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.2, ease: "easeOut" },
+  },
+  exit: {
+    opacity: 0,
+    y: -6,
+    scale: 0.97,
+    transition: { duration: 0.15, ease: "easeIn" },
+  },
+};
+
+const dropdownItemVariants = {
+  hidden: { opacity: 0, x: -8 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { delay: i * 0.05, duration: 0.2, ease: "easeOut" },
+  }),
+};
+
 const Header = ({ iconColor = "text-white" }: HeaderProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [sectorsOpen, setSectorsOpen] = useState(false);
+  const [mobileSectorsOpen, setMobileSectorsOpen] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const sectorsRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (aboutRef.current && !aboutRef.current.contains(e.target as Node)) {
+        setAboutOpen(false);
+      }
+      if (
+        sectorsRef.current &&
+        !sectorsRef.current.contains(e.target as Node)
+      ) {
+        setSectorsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   // ✅ Fix 1: Scroll listener with proper cleanup
   useEffect(() => {
@@ -25,29 +91,55 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // ✅ Fix 2: Scroll lock with proper unmount cleanup
   useEffect(() => {
     const originalOverflow = document.body.style.overflow;
-
     if (menuOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = originalOverflow;
     }
-
-    // Cleanup runs on unmount OR when menuOpen changes
     return () => {
       document.body.style.overflow = originalOverflow;
     };
   }, [menuOpen]);
 
   const mainLinks = [
-    { name: "Group Sectors", href: "/#sectors" },
-    { name: "About Group", href: "/#about" },
-    { name: "Features", href: "/#features" },
-    { name: "News and Updates", href: "/news" },
-    { name: "Our Journey", href: "/#journey" },
-    { name: "Portfolio", href: "/#portfolio" },
+    {
+      name: "Home",
+      href: "/",
+      hasDropdown: false,
+      dropdownKey: "",
+    },
+    {
+      name: "Group Sectors",
+      href: "/#sectors",
+      hasDropdown: true,
+      dropdownKey: "sectors",
+    },
+    {
+      name: "About Us",
+      href: "/about",
+      hasDropdown: true,
+      dropdownKey: "about",
+    },
+    {
+      name: "News and Updates",
+      href: "/news",
+      hasDropdown: false,
+      dropdownKey: "",
+    },
+    {
+      name: "Our Journey",
+      href: "/journey",
+      hasDropdown: false,
+      dropdownKey: "",
+    },
+    {
+      name: "Portfolio",
+      href: "/portfolio",
+      hasDropdown: false,
+      dropdownKey: "",
+    },
   ];
 
   const contactLink = { name: "Contact Us", href: "/#contact" };
@@ -57,11 +149,7 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
     visible: (i: number) => ({
       opacity: 1,
       y: 0,
-      transition: {
-        delay: 0.08 * i,
-        duration: 0.4,
-        ease: "easeOut",
-      },
+      transition: { delay: 0.08 * i, duration: 0.4, ease: "easeOut" },
     }),
   };
 
@@ -69,109 +157,194 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
     initial: { scale: 1 },
     animate: {
       scale: [1, 1.05, 1],
-      transition: {
-        duration: 2,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
+      transition: { duration: 2, repeat: Infinity, ease: "easeInOut" },
     },
   };
 
-  // ✅ Fix 3: Mobile link stagger variants
   const mobileNavVariants = {
     hidden: { opacity: 0, x: -30 },
     visible: (i: number) => ({
       opacity: 1,
       x: 0,
-      transition: {
-        delay: i * 0.08 + 0.1,
-        duration: 0.5,
-        ease: "easeOut",
-      },
+      transition: { delay: i * 0.08 + 0.1, duration: 0.5, ease: "easeOut" },
     }),
     exit: (i: number) => ({
       opacity: 0,
       x: -20,
-      transition: {
-        delay: i * 0.03,
-        duration: 0.3,
-      },
+      transition: { delay: i * 0.03, duration: 0.3 },
     }),
   };
 
-  // ✅ Fix 4: Overlay variants for AnimatePresence
   const overlayVariants = {
-    hidden: {
-      opacity: 0,
-      transition: { duration: 0.3, ease: "easeInOut" },
-    },
-    visible: {
-      opacity: 1,
-      transition: { duration: 0.3, ease: "easeInOut" },
-    },
+    hidden: { opacity: 0, transition: { duration: 0.3, ease: "easeInOut" } },
+    visible: { opacity: 1, transition: { duration: 0.3, ease: "easeInOut" } },
   };
 
   return (
     <>
       <header
         className={twMerge(
-          "fixed left-0 top-0 z-[100] w-full transition-all duration-500 px-6 py-4 md:px-12",
+          "fixed left-0 top-0 z-[100] w-full px-4 py-2 transition-[background-color,box-shadow] duration-300 md:px-10",
           scrolled
-            ? "bg-[#061C3D]/80 backdrop-blur-xl shadow-2xl py-3 border-b border-white/5"
-            : "bg-transparent py-6"
+            ? "border-b border-white/5 bg-[#061C3D] shadow-lg"
+            : "bg-transparent",
         )}
       >
-        <div className="flex w-full items-center justify-between">
-          {/* Logo — Large & prominent with correct aspect ratio */}
+        <div className="flex w-full items-center justify-between gap-4">
+          {/* Logo — cropped asset from origin/master */}
           <div
             className={twMerge(
               "relative flex-shrink-0 transition-all duration-300",
               scrolled
-                ? "h-12 w-32 sm:h-14 sm:w-40 xl:h-16 xl:w-48"
-                : "h-16 w-44 sm:h-20 sm:w-56 xl:h-24 xl:w-64"
+                ? "h-12 w-32 sm:h-14 sm:w-40 lg:h-16 lg:w-48"
+                : "h-14 w-40 sm:h-16 sm:w-48 lg:h-[4.5rem] lg:w-56",
             )}
           >
-            <Link href="/" aria-label="Home" className="relative block h-full w-full">
+            <Link
+              href="/"
+              aria-label="Home"
+              className="relative block h-full w-full"
+            >
               <Image
                 src={IcapitalLogo}
                 alt="i-Capital Africa Institute"
                 fill
-                sizes="(max-width: 640px) 180px, (max-width: 1280px) 230px, 260px"
+                sizes="(max-width: 640px) 160px, (max-width: 1024px) 192px, 224px"
                 style={{ objectFit: "contain", objectPosition: "left center" }}
                 className={iconColor === "text-black" ? "" : "brightness-0 invert"}
                 priority
               />
             </Link>
           </div>
- {/* ✅ Fix 5: Desktop Nav — only shows on xl+ to prevent tablet cramping */}
+
+          {/* Desktop Nav */}
           <nav
             className={twMerge(
-              "hidden flex-1 items-center justify-center space-x-10",
-              "text-[15px] font-bold tracking-tight xl:flex transition-colors duration-300",
-              iconColor
+              "hidden min-w-0 flex-1 items-center justify-center gap-x-4 xl:gap-x-7 2xl:gap-x-10",
+              "text-sm font-bold tracking-tight transition-colors duration-300 lg:flex lg:text-[15px]",
+              iconColor,
             )}
           >
-            {mainLinks.map((link, i) => (
-              <motion.div
-                key={link.name}
-                custom={i}
-                initial="hidden"
-                animate="visible"
-                variants={navVariants}
-              >
-                <Link
-                  href={link.href}
-                  className="group relative px-2 py-1 transition-colors duration-300 hover:text-orange-300"
+            {mainLinks.map((link, i) =>
+              link.hasDropdown ? (
+                // Dropdown nav item (Group Sectors or About Us)
+                <motion.div
+                  key={link.name}
+                  ref={link.dropdownKey === "about" ? aboutRef : sectorsRef}
+                  custom={i}
+                  initial="hidden"
+                  animate="visible"
+                  variants={navVariants}
+                  className="relative flex-shrink-0"
+                  onMouseEnter={() =>
+                    link.dropdownKey === "about"
+                      ? setAboutOpen(true)
+                      : setSectorsOpen(true)
+                  }
+                  onMouseLeave={() =>
+                    link.dropdownKey === "about"
+                      ? setAboutOpen(false)
+                      : setSectorsOpen(false)
+                  }
                 >
-                  {link.name}
-                  <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-orange-300 transition-all duration-300 group-hover:w-full" />
-                </Link>
-              </motion.div>
-            ))}
+                  {/* Trigger */}
+                  <Link
+                    href={link.href}
+                    className="group relative flex items-center gap-1 whitespace-nowrap px-1 py-1 transition-colors duration-300 hover:text-orange-300 xl:px-2"
+                  >
+                    {link.name}
+                    <svg
+                      className={twMerge(
+                        "h-3.5 w-3.5 flex-shrink-0 transition-transform duration-200",
+                        (link.dropdownKey === "about" ? aboutOpen : sectorsOpen)
+                          ? "rotate-180"
+                          : "rotate-0",
+                      )}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2.5}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                    <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-orange-300 transition-all duration-300 group-hover:w-full" />
+                  </Link>
+
+                  {/* Dropdown panel */}
+                  <AnimatePresence>
+                    {(link.dropdownKey === "about"
+                      ? aboutOpen
+                      : sectorsOpen) && (
+                      <motion.div
+                        key={`${link.dropdownKey}-dropdown`}
+                        variants={dropdownVariants}
+                        initial="hidden"
+                        animate="visible"
+                        exit="exit"
+                        className="absolute left-0 top-full z-50 w-56 pt-2"
+                      >
+                        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#061C3D] shadow-[0_20px_40px_-8px_rgba(0,0,0,0.4)]">
+                          <div className="h-0.5 w-full bg-gradient-to-r from-orange-500 to-orange-400" />
+                          <ul className="py-2">
+                            {(link.dropdownKey === "about"
+                              ? aboutDropdownLinks
+                              : sectorsDropdownLinks
+                            ).map((item, idx) => (
+                              <motion.li
+                                key={item.name}
+                                custom={idx}
+                                variants={dropdownItemVariants}
+                                initial="hidden"
+                                animate="visible"
+                              >
+                                <Link
+                                  href={item.href}
+                                  onClick={() =>
+                                    link.dropdownKey === "about"
+                                      ? setAboutOpen(false)
+                                      : setSectorsOpen(false)
+                                  }
+                                  className="group flex items-center gap-3 px-5 py-3 text-sm font-semibold text-white/80 transition-all duration-200 hover:bg-white/10 hover:text-orange-300"
+                                >
+                                  <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-orange-500 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+                                  {item.name}
+                                </Link>
+                              </motion.li>
+                            ))}
+                          </ul>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              ) : (
+                // Regular nav link
+                <motion.div
+                  key={link.name}
+                  custom={i}
+                  initial="hidden"
+                  animate="visible"
+                  variants={navVariants}
+                  className="flex-shrink-0"
+                >
+                  <Link
+                    href={link.href}
+                    className="group relative whitespace-nowrap px-1 py-1 transition-colors duration-300 hover:text-orange-300 xl:px-2"
+                  >
+                    {link.name}
+                    <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-orange-300 transition-all duration-300 group-hover:w-full" />
+                  </Link>
+                </motion.div>
+              ),
+            )}
           </nav>
 
-          {/* ✅ Fix 6: Contact button — only shows on xl+ */}
-          <div className="hidden flex-shrink-0 items-center justify-end xl:flex">
+          {/* Contact button */}
+          <div className="hidden flex-shrink-0 items-center justify-end lg:flex">
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -184,7 +357,7 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
               >
                 <Link
                   href={contactLink.href}
-                  className="ml-6 rounded-full bg-orange-500 hover:bg-orange-600 px-8 py-3 text-sm font-black tracking-widest uppercase text-white shadow-[0_10px_20px_-5px_rgba(249,115,22,0.4)] transition-all duration-300 hover:scale-105"
+                  className="ml-4 whitespace-nowrap rounded-full bg-orange-500 px-5 py-3 text-sm font-black uppercase tracking-widest text-white shadow-[0_10px_20px_-5px_rgba(249,115,22,0.4)] transition-all duration-300 hover:scale-105 hover:bg-orange-600 xl:ml-6 xl:px-8"
                 >
                   {contactLink.name}
                 </Link>
@@ -192,9 +365,9 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
             </motion.div>
           </div>
 
-          {/* ✅ Fix 7: Burger button shows on both tablet AND mobile (below xl) */}
+          {/* Burger button */}
           <button
-            className="ml-auto p-3 text-white hover:bg-white/10 rounded-xl transition-all duration-300 hover:scale-105 xl:hidden"
+            className="ml-auto rounded-xl p-3 text-white transition-all duration-300 hover:scale-105 hover:bg-white/10 lg:hidden"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
             aria-expanded={menuOpen}
@@ -217,11 +390,7 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
         </div>
       </header>
 
-      {/*
-       * ✅ Fix 8: Overlay is OUTSIDE <header> — fixes z-index stacking context trap
-       * ✅ Fix 9: No lg:hidden on overlay — AnimatePresence handles show/hide
-       * ✅ Fix 10: True blue-black blur — semi-transparent bg + backdrop-blur
-       */}
+      {/* Mobile full-screen menu */}
       <AnimatePresence mode="wait">
         {menuOpen && (
           <motion.div
@@ -232,45 +401,33 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="fixed inset-0 z-[999] flex flex-col xl:hidden"
+            className="fixed inset-0 z-[999] flex flex-col lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
           >
-            {/*
-             * ✅ Fix 11: True blurred blue-black background
-             * - bg is semi-transparent so backdrop-blur actually works
-             * - backdrop-blur-2xl blurs the page content behind
-             * - The result is a frosted blue-black glass effect
-             */}
             <div className="absolute inset-0 bg-[#020d1a]/80 backdrop-blur-2xl" />
-
-            {/* Blue-black color tint overlay for depth */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#061C3D]/60 via-[#030d1f]/70 to-[#000510]/80" />
-{/* Decorative ambient glows */}
-            <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
-            <div className="absolute -right-20 bottom-40 h-72 w-72 rounded-full bg-indigo-900/20 blur-3xl pointer-events-none" />
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-[#061C3D]/20 blur-3xl pointer-events-none" />
+            <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-20 bottom-40 h-72 w-72 rounded-full bg-indigo-900/20 blur-3xl" />
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#061C3D]/20 blur-3xl" />
 
-            {/* Content container */}
             <div className="relative flex h-full flex-col px-6 py-6 md:px-12">
               {/* Header row */}
-              <div className="flex items-center justify-between mb-16">
-                <div className="relative h-16 w-44 sm:h-20 sm:w-56">
+              <div className="mb-16 flex items-center justify-between">
+                <div className="relative h-14 w-40 sm:h-16 sm:w-52">
                   <Image
                     src={IcapitalLogo}
                     alt="i-Capital Africa Institute"
                     fill
-                    sizes="(max-width: 640px) 180px, 230px"
+                    sizes="(max-width: 640px) 160px, 208px"
                     style={{ objectFit: "contain", objectPosition: "left center" }}
                     className="brightness-0 invert"
                   />
                 </div>
-
-                {/* Close button */}
                 <button
                   onClick={() => setMenuOpen(false)}
-                  className="p-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/15 hover:border-white/25 hover:scale-105 transition-all duration-300"
+                  className="rounded-full border border-white/10 bg-white/5 p-3 transition-all duration-300 hover:scale-105 hover:border-white/25 hover:bg-white/15"
                   aria-label="Close menu"
                 >
                   <svg
@@ -300,26 +457,105 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
                     exit="exit"
                     variants={mobileNavVariants}
                   >
-                    <Link
-                      href={link.href}
-                      onClick={() => setMenuOpen(false)}
-                      className={twMerge(
-                        "group flex items-center gap-3 py-4 px-4 rounded-2xl",
-                        "text-2xl md:text-3xl font-black tracking-tighter text-white/90",
-                        "hover:text-orange-400 hover:bg-white/5 hover:translate-x-2",
-                        "border border-transparent hover:border-white/10",
-                        "transition-all duration-300"
-                      )}
-                    >
-                      {/* Animated dot indicator */}
-                      <span className="h-1.5 w-1.5 rounded-full bg-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-shrink-0" />
-                      {link.name}
-                    </Link>
+                    {link.hasDropdown ? (
+                      <div>
+                        <button
+                          onClick={() =>
+                            link.dropdownKey === "about"
+                              ? setMobileAboutOpen((v) => !v)
+                              : setMobileSectorsOpen((v) => !v)
+                          }
+                          className={twMerge(
+                            "group flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-4",
+                            "text-2xl font-black tracking-tighter text-white/90 md:text-3xl",
+                            "border border-transparent hover:border-white/10 hover:bg-white/5 hover:text-orange-400",
+                            "transition-all duration-300",
+                          )}
+                        >
+                          <span className="flex items-center gap-3">
+                            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-orange-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                            {link.name}
+                          </span>
+                          <svg
+                            className={twMerge(
+                              "h-5 w-5 flex-shrink-0 text-white/60 transition-transform duration-300",
+                              (
+                                link.dropdownKey === "about"
+                                  ? mobileAboutOpen
+                                  : mobileSectorsOpen
+                              )
+                                ? "rotate-180"
+                                : "rotate-0",
+                            )}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2.5}
+                              d="M19 9l-7 7-7-7"
+                            />
+                          </svg>
+                        </button>
+
+                        <AnimatePresence>
+                          {(link.dropdownKey === "about"
+                            ? mobileAboutOpen
+                            : mobileSectorsOpen) && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3, ease: "easeInOut" }}
+                              className="overflow-hidden"
+                            >
+                              <div className="ml-6 mt-1 flex flex-col space-y-1 border-l border-white/10 pl-5">
+                                {(link.dropdownKey === "about"
+                                  ? aboutDropdownLinks
+                                  : sectorsDropdownLinks
+                                ).map((item) => (
+                                  <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    onClick={() => {
+                                      setMenuOpen(false);
+                                      setMobileAboutOpen(false);
+                                      setMobileSectorsOpen(false);
+                                    }}
+                                    className="flex items-center gap-3 rounded-xl px-3 py-3 text-lg font-semibold text-white/70 transition-all duration-200 hover:bg-white/5 hover:text-orange-300"
+                                  >
+                                    <span className="h-1 w-1 flex-shrink-0 rounded-full bg-orange-500" />
+                                    {item.name}
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        onClick={() => setMenuOpen(false)}
+                        className={twMerge(
+                          "group flex items-center gap-3 rounded-2xl px-4 py-4",
+                          "text-2xl font-black tracking-tighter text-white/90 md:text-3xl",
+                          "hover:translate-x-2 hover:bg-white/5 hover:text-orange-400",
+                          "border border-transparent hover:border-white/10",
+                          "transition-all duration-300",
+                        )}
+                      >
+                        <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-orange-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                        {link.name}
+                      </Link>
+                    )}
                   </motion.div>
                 ))}
               </nav>
 
-              {/* Contact CTA — pinned to bottom */}
+              {/* Contact CTA */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -327,19 +563,18 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
                 transition={{ delay: 0.55, duration: 0.5, ease: "easeOut" }}
                 className="mt-auto pb-8 md:pb-12"
               >
-                {/* Divider */}
                 <div className="mb-8 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-<Link
+                <Link
                   href={contactLink.href}
                   onClick={() => setMenuOpen(false)}
                   className={twMerge(
                     "block w-full rounded-2xl py-5 text-center",
-                    "text-xl font-black tracking-wide text-white uppercase",
+                    "text-xl font-black uppercase tracking-wide text-white",
                     "bg-gradient-to-r from-orange-500 to-orange-600",
                     "shadow-[0_20px_40px_-10px_rgba(249,115,22,0.35)]",
                     "hover:shadow-[0_20px_50px_-10px_rgba(249,115,22,0.55)]",
                     "hover:scale-[1.02] active:scale-[0.98]",
-                    "transition-all duration-300"
+                    "transition-all duration-300",
                   )}
                 >
                   {contactLink.name}

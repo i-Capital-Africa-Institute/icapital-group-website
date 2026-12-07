@@ -35,11 +35,11 @@ const socialLinks: SocialLink[] = [
 
 const quickLinks: QuickLink[] = [
   { label: "Group Sectors", href: "/#sectors" },
-  { label: "About Group", href: "/#about" },
-  { label: "Features", href: "/#features" },
+  { label: "About Group", href: "/about" },
+  { label: "Features", href: "/about#features" },
   { label: "News and Updates", href: "/news" },
-  { label: "Our Journey", href: "/#journey" },
-  { label: "Portfolio", href: "/#portfolio" },
+  { label: "Our Journey", href: "/journey" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Contact Us", href: "/#contact" },
 ];
 
@@ -110,7 +110,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-4">
               <li>
                 <Link 
-                  href="/#features" 
+                  href="/about#features"
                   className="group flex items-center text-blue-100/60 font-medium transition-colors hover:text-white"
                 >
                   <span className="mr-0 h-[1px] w-0 bg-orange-500 transition-all duration-300 group-hover:mr-3 group-hover:w-4" />
@@ -128,7 +128,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <Link 
-                  href="/#about" 
+                  href="/about"
                   className="group flex items-center text-blue-100/60 font-medium transition-colors hover:text-white"
                 >
                   <span className="mr-0 h-[1px] w-0 bg-orange-500 transition-all duration-300 group-hover:mr-3 group-hover:w-4" />
@@ -152,22 +152,26 @@ const Footer: React.FC = () => {
             <h3 className="text-xl font-bold tracking-tight">Get in Touch</h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-4 text-blue-100/60 hover:text-white transition-colors">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 border border-white/10">
-                  <MdPhone className="text-xl text-orange-500" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs uppercase tracking-widest text-white/40">Phone</span>
-                  <span className="font-bold">+251911629011</span>
-                </div>
+                <a href="tel:+251911629011" className="flex items-start gap-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 border border-white/10">
+                    <MdPhone className="text-xl text-orange-500" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-xs uppercase tracking-widest text-white/40">Phone</span>
+                    <span className="font-bold">+251911629011</span>
+                  </div>
+                </a>
               </li>
               <li className="flex items-start gap-4 text-blue-100/60 hover:text-white transition-colors">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 border border-white/10">
-                  <MdEmail className="text-xl text-orange-500" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs uppercase tracking-widest text-white/40">Email</span>
-                  <span className="font-bold break-all">info@icapitalafrica.org</span>
-                </div>
+                <a href="mailto:info@icapitalafrica.org" className="flex items-start gap-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 border border-white/10">
+                    <MdEmail className="text-xl text-orange-500" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-xs uppercase tracking-widest text-white/40">Email</span>
+                    <span className="font-bold break-all">info@icapitalafrica.org</span>
+                  </div>
+                </a>
               </li>
             </ul>
           </div>

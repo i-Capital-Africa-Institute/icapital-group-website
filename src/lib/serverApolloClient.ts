@@ -10,14 +10,14 @@ const httpLink = createHttpLink({
   // Custom fetch — do not use fetchOptions.timeout (invalid for undici / causes noisy TimeoutError)
   fetch: createTimedFetch(20_000),
   fetchOptions: {
-    next: { revalidate: 1800 },
+    next: { revalidate: 300 },
   },
 });
 
 const authLink = setContext((_, { headers }) => ({
   headers: {
     ...headers,
-    "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400",
+    "Cache-Control": "public, s-maxage=300, stale-while-revalidate=86400",
   },
 }));
 

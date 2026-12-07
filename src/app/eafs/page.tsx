@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import EafsLandingClient from "./EafsLandingClient";
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "East Africa Finance Summit | i-Capital Africa Institute",

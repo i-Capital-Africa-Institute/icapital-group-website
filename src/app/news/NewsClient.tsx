@@ -57,31 +57,37 @@ const NewsCard = ({ article, idx }: { article: any; idx: number }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{ duration: 0.6, delay: idx * 0.08, ease: "easeOut" }}
-    className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+    className="group relative aspect-[4/4.5] overflow-hidden rounded-2xl bg-[#1c242c] shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
   >
-    <Link href={`/news/${article.slug}`} className="flex h-full flex-col">
-      <div className="relative aspect-video w-full overflow-hidden">
-        <Image
-          src={getImageUrl(article.featuredImage?.url)}
-          alt={article.title}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-      </div>
+    <Link
+      href={`/news/${article.slug}`}
+      aria-label={`Read ${article.title}`}
+      className="absolute inset-0 rounded-2xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-orange-500"
+    >
+      <Image
+        src={getImageUrl(article.featuredImage?.url)}
+        alt={article.title}
+        fill
+        className="object-cover object-center transition-all duration-500 group-hover:scale-105 group-hover:opacity-0 group-focus-within:opacity-0"
+        sizes="(max-width: 768px) 100vw, (max-width: 1279px) 50vw, 33vw"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1c242c]/40 via-transparent to-transparent transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0" />
 
-      <div className="flex flex-1 flex-col p-6 md:p-8">
-        <h3 className="mb-3 text-xl font-bold leading-tight text-[#061C3D] transition-colors group-hover:text-orange-500 line-clamp-2">
+      <div className="absolute inset-x-5 bottom-5 flex h-[220px] flex-col justify-center overflow-hidden rounded-xl bg-[#1c242c]/95 p-6 shadow-xl transition-all duration-500 ease-out md:h-[136px] md:group-hover:inset-0 md:group-hover:h-full md:group-hover:rounded-2xl md:group-hover:bg-[#1c242c] md:group-hover:p-8 md:group-focus-within:inset-0 md:group-focus-within:h-full md:group-focus-within:rounded-2xl md:group-focus-within:bg-[#1c242c] md:group-focus-within:p-8">
+        {article.category?.name && (
+          <div className="mb-2.5 truncate text-xs font-medium uppercase tracking-[0.18em] text-white/75">
+            {article.category.name}
+          </div>
+        )}
+        <h3 className="line-clamp-2 text-lg font-bold leading-snug text-white sm:text-xl md:group-hover:line-clamp-none md:group-focus-within:line-clamp-none">
           {article.title}
         </h3>
-
-        <p className="mb-6 line-clamp-4 flex-1 text-sm leading-relaxed text-gray-600">
+        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-white/75 md:mt-0 md:line-clamp-3 md:max-h-0 md:overflow-hidden md:text-base md:opacity-0 md:transition-all md:duration-300 md:group-hover:mt-4 md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-within:mt-4 md:group-focus-within:max-h-40 md:group-focus-within:opacity-100">
           {article.summary}
         </p>
-
-        <span className="mt-auto flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#061C3D] transition-all group-hover:gap-3 group-hover:text-orange-500">
-          Read more
-          <FaArrowRight className="text-sm" />
+        <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-600 md:mt-0 md:max-h-0 md:overflow-hidden md:px-5 md:py-0 md:opacity-0 md:transition-all md:duration-300 md:group-hover:mt-5 md:group-hover:max-h-16 md:group-hover:py-3 md:group-hover:opacity-100 md:group-focus-within:mt-5 md:group-focus-within:max-h-16 md:group-focus-within:py-3 md:group-focus-within:opacity-100">
+          Read More
+          <FaArrowRight className="transition-transform group-hover:translate-x-1" />
         </span>
       </div>
     </Link>
@@ -100,8 +106,12 @@ export default function NewsClient({ articles = [] }: NewsClientProps) {
   const sortedArticles = useMemo(
     () =>
       [...validArticles].sort((a, b) => {
-        const dateA = a.publicationDate ? new Date(a.publicationDate).getTime() : 0;
-        const dateB = b.publicationDate ? new Date(b.publicationDate).getTime() : 0;
+        const dateA = a.publicationDate
+          ? new Date(a.publicationDate).getTime()
+          : 0;
+        const dateB = b.publicationDate
+          ? new Date(b.publicationDate).getTime()
+          : 0;
         return dateB - dateA;
       }),
     [validArticles],
@@ -178,7 +188,7 @@ export default function NewsClient({ articles = [] }: NewsClientProps) {
 
         {/* Articles grid */}
         {gridArticles.length > 0 ? (
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
             {gridArticles.map((article: any, idx: number) => (
               <NewsCard key={article.slug || idx} article={article} idx={idx} />
             ))}

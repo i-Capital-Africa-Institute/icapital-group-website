@@ -9,7 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getStrapiImageUrl } from "@/utils/getStrapiImageUrl";
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Portfolios | i-Capital Africa Institute",

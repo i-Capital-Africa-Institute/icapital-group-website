@@ -1,6 +1,6 @@
 import { executeServerQuery } from "./serverApolloClient";
-import { GET_HOME_PAGE_DATA } from "@/graphql/home/home";
-import { GET_ARTICLES } from "@/graphql/news/news";
+import { GET_HOME_PAGE_DATA, GET_FOUNDATION_SECTION } from "@/graphql/home/home";
+import { GET_HERO_ARTICLES } from "@/graphql/news/news";
 
 // Define the types for our data structure
 export interface HomePageData {
@@ -15,23 +15,34 @@ export interface HomePageData {
   sectors: any;
   portfolio: any;
   testimonials: any;
+  foundation: any;
   news: any[];
 }
 
 // Main function to fetch all home page data using parallel optimized queries
 export async function getHomePageData(): Promise<HomePageData> {
   try {
-    const [homeResponse, articlesResponse]: any[] = await Promise.all([
-      executeServerQuery(GET_HOME_PAGE_DATA),
-      executeServerQuery(GET_ARTICLES),
-    ]);
+    const [homeResponse, articlesResponse, foundationResponse]: any[] =
+      await Promise.all([
+        executeServerQuery(GET_HOME_PAGE_DATA),
+        executeServerQuery(GET_HERO_ARTICLES),
+        executeServerQuery(GET_FOUNDATION_SECTION),
+      ]);
+
+    const foundation = foundationResponse?.home
+      ? { home: foundationResponse.home }
+      : { home: null };
 
     const articles = articlesResponse?.articles || [];
-    const sortedArticles = [...articles]
+    const news = [...articles]
       .filter(Boolean)
       .sort((a: any, b: any) => {
-        const dateA = a.publicationDate ? new Date(a.publicationDate).getTime() : 0;
-        const dateB = b.publicationDate ? new Date(b.publicationDate).getTime() : 0;
+        const dateA = a.publicationDate
+          ? new Date(a.publicationDate).getTime()
+          : 0;
+        const dateB = b.publicationDate
+          ? new Date(b.publicationDate).getTime()
+          : 0;
         return dateB - dateA;
       })
       .slice(0, 4);
@@ -50,7 +61,8 @@ export async function getHomePageData(): Promise<HomePageData> {
         sectors: { home: null },
         portfolio: { home: null },
         testimonials: { home: null },
-        news: sortedArticles,
+        foundation,
+        news,
       };
     }
 
@@ -68,7 +80,8 @@ export async function getHomePageData(): Promise<HomePageData> {
       sectors: { home: homeData },
       portfolio: { home: homeData },
       testimonials: { home: homeData },
-      news: sortedArticles,
+      foundation,
+      news,
     };
   } catch (error) {
     console.error("Error fetching home page data:", error);
@@ -85,6 +98,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       sectors: { home: null },
       portfolio: { home: null },
       testimonials: { home: null },
+      foundation: { home: null },
       news: [],
     };
   }

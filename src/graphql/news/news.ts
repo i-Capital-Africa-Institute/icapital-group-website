@@ -3,7 +3,7 @@ import { gql } from "@apollo/client";
 // 1. Get all articles (flattened structure)
 export const GET_ARTICLES = gql`
   query GetArticles {
-    articles {
+    articles(sort: "publicationDate:desc", pagination: { limit: 100 }) {
       documentId
       title
       slug
@@ -35,6 +35,26 @@ export const GET_ARTICLES = gql`
       }
       createdAt
       updatedAt
+    }
+  }
+`;
+
+export const GET_HERO_ARTICLES = gql`
+  query GetHeroArticles {
+    articles(sort: "publicationDate:desc", pagination: { limit: 4 }) {
+      title
+      slug
+      summary
+      featuredImage {
+        url
+        width
+        height
+      }
+      publicationDate
+      category {
+        name
+        slug
+      }
     }
   }
 `;
@@ -118,4 +138,3 @@ export const GET_TAGS = gql`
     }
   }
 `;
- 

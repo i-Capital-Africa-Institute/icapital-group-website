@@ -391,3 +391,43 @@ export const CREATE_SUBSCRIBER = gql`
     }
   }
 `;
+
+export const GET_FOUNDATION_SECTION = gql`
+  query GetFoundationSection {
+    home {
+      foundationSection {
+        sectionHeading
+        missionTitle
+        missionDescription
+        missionIcon {
+          url
+          width
+          height
+        }
+        visionTitle
+        visionDescription
+        visionIcon {
+          url
+          width
+          height
+        }
+        coreValuesTitle
+        coreValuesDescription
+        coreValuesIcon {
+          url
+          width
+          height
+        }
+        coreValueItems {
+          title
+          description
+          icon {
+            url
+            width
+            height
+          }
+        }
+      }
+    }
+  }
+`;
