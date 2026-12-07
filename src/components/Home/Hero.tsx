@@ -121,9 +121,8 @@ const Hero = ({ heroData, newsData = [] }: HeroProps) => {
                   />
                 )}
 
-                <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#061C3D]/95 via-[#061C3D]/75 to-[#061C3D]/40" />
-                <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#061C3D]/90 via-transparent to-[#061C3D]/40" />
-                <div className="absolute inset-0 z-10 bg-black/20" />
+                <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#061C3D]/90 via-[#061C3D]/45 via-50% to-transparent" />
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#061C3D]/55 via-transparent to-[#061C3D]/25 lg:from-transparent lg:to-[#061C3D]/25" />
 
                 <div className="absolute inset-0 z-20 flex flex-col justify-center px-8 pt-20 text-white sm:pt-24">
                   <div className="w-full max-w-2xl space-y-6 md:space-y-8">
