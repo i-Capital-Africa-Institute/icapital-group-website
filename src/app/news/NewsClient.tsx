@@ -57,12 +57,12 @@ const NewsCard = ({ article, idx }: { article: any; idx: number }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{ duration: 0.6, delay: idx * 0.08, ease: "easeOut" }}
-    className="group relative aspect-square overflow-hidden rounded-[2rem] bg-[#1c242c] shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+    className="group relative aspect-[4/4.5] overflow-hidden rounded-2xl bg-[#1c242c] shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
   >
     <Link
       href={`/news/${article.slug}`}
       aria-label={`Read ${article.title}`}
-      className="absolute inset-0 rounded-[2rem] focus-visible:outline focus-visible:outline-4 focus-visible:outline-orange-500"
+      className="absolute inset-0 rounded-2xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-orange-500"
     >
       <Image
         src={getImageUrl(article.featuredImage?.url)}
@@ -71,21 +71,21 @@ const NewsCard = ({ article, idx }: { article: any; idx: number }) => (
         className="object-cover object-center transition-all duration-500 group-hover:scale-105 group-hover:opacity-0 group-focus-within:opacity-0"
         sizes="(max-width: 768px) 100vw, (max-width: 1279px) 50vw, 33vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#1c242c]/50 via-transparent to-transparent transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1c242c]/40 via-transparent to-transparent transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0" />
 
-      <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-[#1c242c]/75 p-5 shadow-xl backdrop-blur-md transition-all duration-500 ease-out md:group-hover:inset-0 md:group-hover:flex md:group-hover:flex-col md:group-hover:justify-center md:group-hover:rounded-[2rem] md:group-hover:border-transparent md:group-hover:bg-[#1c242c] md:group-hover:p-8 md:group-hover:backdrop-blur-none md:group-focus-within:inset-0 md:group-focus-within:flex md:group-focus-within:flex-col md:group-focus-within:justify-center md:group-focus-within:rounded-[2rem] md:group-focus-within:border-transparent md:group-focus-within:bg-[#1c242c] md:group-focus-within:p-8 md:group-focus-within:backdrop-blur-none">
+      <div className="absolute inset-x-5 bottom-5 flex h-[220px] flex-col justify-center overflow-hidden rounded-xl bg-[#1c242c]/95 p-6 shadow-xl transition-all duration-500 ease-out md:h-[136px] md:group-hover:inset-0 md:group-hover:h-full md:group-hover:rounded-2xl md:group-hover:bg-[#1c242c] md:group-hover:p-8 md:group-focus-within:inset-0 md:group-focus-within:h-full md:group-focus-within:rounded-2xl md:group-focus-within:bg-[#1c242c] md:group-focus-within:p-8">
         {article.category?.name && (
-          <div className="mb-3 text-sm font-medium uppercase tracking-widest text-white/75 sm:text-base">
+          <div className="mb-2.5 truncate text-xs font-medium uppercase tracking-[0.18em] text-white/75">
             {article.category.name}
           </div>
         )}
-        <h3 className="line-clamp-3 text-xl font-bold leading-tight text-white sm:text-2xl">
+        <h3 className="line-clamp-2 text-lg font-bold leading-snug text-white sm:text-xl md:group-hover:line-clamp-none md:group-focus-within:line-clamp-none">
           {article.title}
         </h3>
-        <p className="mt-4 line-clamp-3 text-base leading-relaxed text-white/75 md:mt-0 md:max-h-0 md:overflow-hidden md:opacity-0 md:transition-all md:duration-300 md:group-hover:mt-4 md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-within:mt-4 md:group-focus-within:max-h-40 md:group-focus-within:opacity-100">
+        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-white/75 md:mt-0 md:line-clamp-3 md:max-h-0 md:overflow-hidden md:text-base md:opacity-0 md:transition-all md:duration-300 md:group-hover:mt-4 md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-within:mt-4 md:group-focus-within:max-h-40 md:group-focus-within:opacity-100">
           {article.summary}
         </p>
-        <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600 md:mt-0 md:max-h-0 md:overflow-hidden md:py-0 md:opacity-0 md:transition-all md:duration-300 md:group-hover:mt-5 md:group-hover:max-h-16 md:group-hover:py-3 md:group-hover:opacity-100 md:group-focus-within:mt-5 md:group-focus-within:max-h-16 md:group-focus-within:py-3 md:group-focus-within:opacity-100">
+        <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-600 md:mt-0 md:max-h-0 md:overflow-hidden md:px-5 md:py-0 md:opacity-0 md:transition-all md:duration-300 md:group-hover:mt-5 md:group-hover:max-h-16 md:group-hover:py-3 md:group-hover:opacity-100 md:group-focus-within:mt-5 md:group-focus-within:max-h-16 md:group-focus-within:py-3 md:group-focus-within:opacity-100">
           Read More
           <FaArrowRight className="transition-transform group-hover:translate-x-1" />
         </span>
