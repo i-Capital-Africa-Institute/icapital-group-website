@@ -82,21 +82,13 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Scroll listener — rAF-throttled to avoid layout thrashing
+  // ✅ Fix 1: Scroll listener with proper cleanup
   useEffect(() => {
-    let raf = 0;
     const handleScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 20);
-      });
+      setScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      cancelAnimationFrame(raf);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -199,26 +191,31 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
         )}
       >
         <div className="flex w-full items-center justify-between gap-4">
-          {/* Logo */}
-          <Link
-            href="/"
-            aria-label="Home"
-            className="-ml-2 block h-14 w-44 flex-shrink-0 overflow-hidden sm:h-16 sm:w-56 lg:h-[4.5rem] lg:w-64"
+          {/* Logo — cropped asset from origin/master */}
+          <div
+            className={twMerge(
+              "relative flex-shrink-0 transition-all duration-300",
+              scrolled
+                ? "h-12 w-32 sm:h-14 sm:w-40 lg:h-16 lg:w-48"
+                : "h-14 w-40 sm:h-16 sm:w-48 lg:h-[4.5rem] lg:w-56",
+            )}
           >
-            <Image
-              src={IcapitalLogo}
-              alt="i-Capital Africa Institute"
-              width={500}
-              height={500}
-              sizes="(max-width: 640px) 176px, (max-width: 1024px) 224px, 256px"
-              className={twMerge(
-                "h-full w-auto max-w-none origin-left scale-[2.4] object-contain object-left",
-                iconColor === "text-black" ? "" : "brightness-0 invert",
-              )}
-              style={{ width: "auto", height: "100%" }}
-              priority
-            />
-          </Link>
+            <Link
+              href="/"
+              aria-label="Home"
+              className="relative block h-full w-full"
+            >
+              <Image
+                src={IcapitalLogo}
+                alt="i-Capital Africa Institute"
+                fill
+                sizes="(max-width: 640px) 160px, (max-width: 1024px) 192px, 224px"
+                style={{ objectFit: "contain", objectPosition: "left center" }}
+                className={iconColor === "text-black" ? "" : "brightness-0 invert"}
+                priority
+              />
+            </Link>
+          </div>
 
           {/* Desktop Nav */}
           <nav
@@ -418,15 +415,14 @@ const Header = ({ iconColor = "text-white" }: HeaderProps) => {
             <div className="relative flex h-full flex-col px-6 py-6 md:px-12">
               {/* Header row */}
               <div className="mb-16 flex items-center justify-between">
-                <div className="block h-14 w-44 overflow-hidden sm:h-16 sm:w-56">
+                <div className="relative h-14 w-40 sm:h-16 sm:w-52">
                   <Image
                     src={IcapitalLogo}
                     alt="i-Capital Africa Institute"
-                    width={500}
-                    height={500}
-                    sizes="224px"
-                    className="h-full w-auto max-w-none origin-left scale-[2.4] object-contain object-left brightness-0 invert"
-                    style={{ width: "auto", height: "100%" }}
+                    fill
+                    sizes="(max-width: 640px) 160px, 208px"
+                    style={{ objectFit: "contain", objectPosition: "left center" }}
+                    className="brightness-0 invert"
                   />
                 </div>
                 <button

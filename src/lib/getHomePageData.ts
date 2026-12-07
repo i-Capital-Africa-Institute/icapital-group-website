@@ -19,14 +19,16 @@ export interface HomePageData {
   news: any[];
 }
 
-// Main function to fetch all home page data using a single optimized query
+// Main function to fetch all home page data using parallel optimized queries
 export async function getHomePageData(): Promise<HomePageData> {
   try {
-    const [data, articlesData]: any[] = await Promise.all([
+    const [homeResponse, articlesResponse]: any[] = await Promise.all([
       executeServerQuery(GET_HOME_PAGE_DATA),
       executeServerQuery(GET_HERO_ARTICLES),
     ]);
-    const news = [...(articlesData?.articles || [])]
+
+    const articles = articlesResponse?.articles || [];
+    const news = [...articles]
       .filter(Boolean)
       .sort((a: any, b: any) => {
         const dateA = a.publicationDate
@@ -39,7 +41,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       })
       .slice(0, 4);
 
-    if (!data?.home) {
+    if (!homeResponse?.home) {
       console.warn("No home data returned from GraphQL");
       return {
         hero: { home: null },
@@ -58,7 +60,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       };
     }
 
-    const homeData = data.home;
+    const homeData = homeResponse.home;
 
     return {
       hero: { home: homeData },
@@ -95,3 +97,4 @@ export async function getHomePageData(): Promise<HomePageData> {
     };
   }
 }
+
