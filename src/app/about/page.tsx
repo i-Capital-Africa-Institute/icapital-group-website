@@ -6,7 +6,7 @@ import MissionVisionValues from "@/components/Home/MissionVisionValues";
 import Footer from "@/components/Home/Footer";
 import { getHomePageData } from "@/lib/getHomePageData";
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "About Us | i-Capital Africa Group",
@@ -38,8 +38,7 @@ const AboutPage = async () => {
       <main>
         <AboutUs aboutUsData={data.aboutUs} />
         <Features featuresData={data.features} />
-        {/* Foundation section uses fallback data until production CMS is updated */}
-        <MissionVisionValues foundationData={null} />
+        <MissionVisionValues foundationData={data.foundation} />
       </main>
 
       <Footer />

@@ -99,41 +99,11 @@ const FoundationCard = ({
   </motion.div>
 );
 
-const FALLBACK_DATA = {
-  sectionHeading: "Our Foundation",
-  missionTitle: "Mission",
-  missionDescription:
-    "To strengthen the capability of institutions and individuals across Africa by delivering world-class consulting, training, and technology solutions that drive measurable transformation.",
-  missionIcon: null,
-  visionTitle: "Vision",
-  visionDescription:
-    "To be Africa's most trusted partner in institutional excellence — a catalyst that connects local ambition with global best practices.",
-  visionIcon: null,
-  coreValuesTitle: "Core Values",
-  coreValuesDescription:
-    "The principles that guide every engagement, every team member, and every result we deliver.",
-  coreValuesIcon: null,
-  coreValueItems: [
-    { title: "Integrity", description: "We do what we say, always." },
-    {
-      title: "Excellence",
-      description: "We set and exceed the highest standards.",
-    },
-    {
-      title: "Impact",
-      description: "Every project must leave lasting change.",
-    },
-    {
-      title: "Collaboration",
-      description: "We succeed together with our clients.",
-    },
-  ],
-};
-
 const MissionVisionValues = ({ foundationData }: MissionVisionValuesProps) => {
-  const raw = foundationData?.home?.foundationSection;
-  // Use Strapi data if available, otherwise fall back to placeholders
-  const section = raw ?? FALLBACK_DATA;
+  const section = foundationData?.home?.foundationSection;
+  if (!section) {
+    return null;
+  }
 
   const coreValueItems: CoreValueItem[] = section.coreValueItems || [];
 

@@ -1,5 +1,5 @@
 import { executeServerQuery } from "./serverApolloClient";
-import { GET_HOME_PAGE_DATA } from "@/graphql/home/home";
+import { GET_HOME_PAGE_DATA, GET_FOUNDATION_SECTION } from "@/graphql/home/home";
 import { GET_HERO_ARTICLES } from "@/graphql/news/news";
 
 // Define the types for our data structure
@@ -22,10 +22,16 @@ export interface HomePageData {
 // Main function to fetch all home page data using parallel optimized queries
 export async function getHomePageData(): Promise<HomePageData> {
   try {
-    const [homeResponse, articlesResponse]: any[] = await Promise.all([
-      executeServerQuery(GET_HOME_PAGE_DATA),
-      executeServerQuery(GET_HERO_ARTICLES),
-    ]);
+    const [homeResponse, articlesResponse, foundationResponse]: any[] =
+      await Promise.all([
+        executeServerQuery(GET_HOME_PAGE_DATA),
+        executeServerQuery(GET_HERO_ARTICLES),
+        executeServerQuery(GET_FOUNDATION_SECTION),
+      ]);
+
+    const foundation = foundationResponse?.home
+      ? { home: foundationResponse.home }
+      : { home: null };
 
     const articles = articlesResponse?.articles || [];
     const news = [...articles]
@@ -55,7 +61,7 @@ export async function getHomePageData(): Promise<HomePageData> {
         sectors: { home: null },
         portfolio: { home: null },
         testimonials: { home: null },
-        foundation: { home: null },
+        foundation,
         news,
       };
     }
@@ -74,7 +80,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       sectors: { home: homeData },
       portfolio: { home: homeData },
       testimonials: { home: homeData },
-      foundation: { home: homeData },
+      foundation,
       news,
     };
   } catch (error) {
