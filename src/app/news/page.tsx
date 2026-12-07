@@ -11,7 +11,7 @@ import { executeServerQuery } from "@/lib/serverApolloClient";
 import NewsHero from "./NewsHero";
 import NewsClient from "./NewsClient";
 
-export const revalidate = 900;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "News & Updates | i-Capital Africa Institute",

@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import PreviousSummitClient from "./PreviousSummitClient";
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Previous Summits | East Africa Finance Summit",

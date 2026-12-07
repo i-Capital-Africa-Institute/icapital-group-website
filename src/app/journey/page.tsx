@@ -4,7 +4,7 @@ import Journey from "@/components/Home/Journey";
 import Footer from "@/components/Home/Footer";
 import { getHomePageData } from "@/lib/getHomePageData";
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Our Journey | i-Capital Africa Group",

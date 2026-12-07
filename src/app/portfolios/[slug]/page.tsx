@@ -14,7 +14,7 @@ import OtherProjects from "./OtherProjects";
 import { executeServerQuery } from "@/lib/serverApolloClient";
 import { getStrapiImageUrl } from "@/utils/getStrapiImageUrl";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 interface PortfolioDetailProps {
   params: {

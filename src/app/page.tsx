@@ -8,7 +8,7 @@ import ScrollSpyWrapper from "@/components/ScrollSpyWrapper";
 import SectionSkeleton from "@/components/ui/SectionSkeleton";
 import { getHomePageData } from "@/lib/getHomePageData";
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 const Subscribe = dynamic(() => import("@/components/Home/Subscribe"), {
   loading: () => <SectionSkeleton minHeight="min-h-[300px]" />,

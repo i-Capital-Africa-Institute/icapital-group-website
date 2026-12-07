@@ -34,22 +34,22 @@ export function middleware(request: NextRequest) {
     response.headers.set('CDN-Cache-Control', 'public, max-age=600')
     response.headers.set('Vercel-CDN-Cache-Control', 'public, max-age=600')
   }
-  // Cache dynamic pages with revalidation
+  // Cache dynamic pages with revalidation (5 minutes)
   else if (pathname.startsWith('/portfolios/') || pathname.startsWith('/news/')) {
-    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400')
-    response.headers.set('CDN-Cache-Control', 'public, s-maxage=3600')
-    response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=3600')
+    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600')
+    response.headers.set('CDN-Cache-Control', 'public, s-maxage=300')
+    response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=300')
   }
-  // Cache static pages for 1 hour with stale-while-revalidate
+  // Cache landing and EAFS pages for 5 minutes with stale-while-revalidate
   else if (pathname === '/' || pathname.startsWith('/eafs')) {
-    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400')
-    response.headers.set('CDN-Cache-Control', 'public, s-maxage=3600')
-    response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=3600')
+    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600')
+    response.headers.set('CDN-Cache-Control', 'public, s-maxage=300')
+    response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=300')
   }
-  // Default caching for other pages
+  // Default caching for other pages (5 minutes)
   else {
-    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=3600')
-    response.headers.set('CDN-Cache-Control', 'public, s-maxage=1800')
+    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600')
+    response.headers.set('CDN-Cache-Control', 'public, s-maxage=300')
   }
 
   // Add ETag support for better caching

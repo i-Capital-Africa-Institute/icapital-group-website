@@ -10,7 +10,7 @@ const eafsHttpLink = createHttpLink({
   uri: eafsUri,
   fetch: createTimedFetch(20_000),
   fetchOptions: {
-    next: { revalidate: 1800 },
+    next: { revalidate: 300 },
   },
 });
 

@@ -4,7 +4,7 @@ import Portfolio from "@/components/Home/Portfolio";
 import Footer from "@/components/Home/Footer";
 import { getHomePageData } from "@/lib/getHomePageData";
 
-export const revalidate = 1800;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Portfolio | i-Capital Africa Group",

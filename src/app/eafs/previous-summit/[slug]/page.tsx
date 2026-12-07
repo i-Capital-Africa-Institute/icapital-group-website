@@ -7,7 +7,7 @@ import {
 import { executeEafsServerQuery } from "@/lib/serverEafsClient";
 import EafsSummitDetail from "./EafsSummitDetail";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 interface SummitDetailPageProps {
   params: Promise<{ slug: string }>;

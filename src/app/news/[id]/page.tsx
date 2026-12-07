@@ -13,7 +13,7 @@ import NewsDetailClient from "./NewsDetailClient";
 import { getStrapiImageUrl } from "@/utils/getStrapiImageUrl";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 900;
+export const revalidate = 300;
 
 const getImageUrl = (url?: string) => {
   if (!url) return "/fallback-image.png";
